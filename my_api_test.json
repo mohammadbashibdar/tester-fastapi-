@@ -1,0 +1,49 @@
+{
+    "name": "My API Test Suite",
+    "base_url": "https://your-api-domain.com",
+    "concurrent_requests": 3,
+    "test_duration_seconds": 30,
+    "warmup_requests": 2,
+    "description": "Test suite for my API endpoints",
+    "endpoints": [
+        {
+            "name": "Get Users",
+            "url": "/api/users",
+            "method": "GET",
+            "headers": {
+                "Authorization": "Bearer your-token-here",
+                "Content-Type": "application/json"
+            },
+            "expected_status_code": 200,
+            "description": "Get list of users",
+            "timeout": 10
+        },
+        {
+            "name": "Create User",
+            "url": "/api/users",
+            "method": "POST",
+            "headers": {
+                "Authorization": "Bearer your-token-here",
+                "Content-Type": "application/json"
+            },
+            "json_data": {
+                "name": "Test User",
+                "email": "test@example.com"
+            },
+            "expected_status_code": 201,
+            "description": "Create a new user",
+            "timeout": 10
+        },
+        {
+            "name": "Get User by ID",
+            "url": "/api/users/1",
+            "method": "GET",
+            "headers": {
+                "Authorization": "Bearer your-token-here"
+            },
+            "expected_status_code": 200,
+            "description": "Get specific user by ID",
+            "timeout": 10
+        }
+    ]
+}

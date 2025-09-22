@@ -1,0 +1,67 @@
+{
+    "name": "Sample API Test Suite",
+    "base_url": "https://jsonplaceholder.typicode.com",
+    "concurrent_requests": 3,
+    "test_duration_seconds": 20,
+    "warmup_requests": 2,
+    "description": "Sample test suite for testing JSONPlaceholder API endpoints",
+    "endpoints": [
+        {
+            "name": "Get Posts",
+            "url": "/posts",
+            "method": "GET",
+            "expected_status_code": 200,
+            "description": "Get list of posts",
+            "timeout": 10
+        },
+        {
+            "name": "Get Single Post",
+            "url": "/posts/1",
+            "method": "GET",
+            "expected_status_code": 200,
+            "description": "Get single post by ID",
+            "timeout": 10
+        },
+        {
+            "name": "Get Comments",
+            "url": "/posts/1/comments",
+            "method": "GET",
+            "expected_status_code": 200,
+            "description": "Get comments for a post",
+            "timeout": 10
+        },
+        {
+            "name": "Create Post",
+            "url": "/posts",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "json_data": {
+                "title": "Test Post",
+                "body": "This is a test post",
+                "userId": 1
+            },
+            "expected_status_code": 201,
+            "description": "Create a new post",
+            "timeout": 10
+        },
+        {
+            "name": "Update Post",
+            "url": "/posts/1",
+            "method": "PUT",
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "json_data": {
+                "id": 1,
+                "title": "Updated Post",
+                "body": "This post has been updated",
+                "userId": 1
+            },
+            "expected_status_code": 200,
+            "description": "Update an existing post",
+            "timeout": 10
+        }
+    ]
+}
