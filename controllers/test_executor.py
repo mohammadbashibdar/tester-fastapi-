@@ -50,11 +50,48 @@ class TestExecutor:
                 kwargs['params'] = endpoint.params
             
             # Execute request
-            async with self.session.request(
-                method=endpoint.method.value,
-                url=endpoint.url,
-                **kwargs
-            ) as response:
+            request_kwargs = {
+                'method': endpoint.method.value,
+                'url': endpoint.url
+            }
+            
+            # Add optional parameters only if they exist and are not empty
+            if 'timeout' in kwargs:
+                request_kwargs['timeout'] = kwargs['timeout']
+            
+            # Check headers - only add if not empty and not just empty objects
+            if 'headers' in kwargs and kwargs['headers']:
+                # Filter out empty values
+                filtered_headers = {k: v for k, v in kwargs['headers'].items() 
+                                  if v and v != "string" and v != {}}
+                if filtered_headers:
+                    request_kwargs['headers'] = filtered_headers
+            
+            # Check data - only add if not empty and not just empty objects
+            if 'data' in kwargs and kwargs['data']:
+                # Filter out empty values
+                filtered_data = {k: v for k, v in kwargs['data'].items() 
+                               if v and v != "string" and v != {}}
+                if filtered_data:
+                    request_kwargs['data'] = filtered_data
+            
+            # Check json_data - only add if not empty and not just empty objects
+            if 'json' in kwargs and kwargs['json']:
+                # Filter out empty values
+                filtered_json = {k: v for k, v in kwargs['json'].items() 
+                               if v and v != "string" and v != {}}
+                if filtered_json:
+                    request_kwargs['json'] = filtered_json
+            
+            # Check params - only add if not empty and not just empty objects
+            if 'params' in kwargs and kwargs['params']:
+                # Filter out empty values
+                filtered_params = {k: v for k, v in kwargs['params'].items() 
+                                 if v and v != "string" and v != {}}
+                if filtered_params:
+                    request_kwargs['params'] = filtered_params
+            
+            async with self.session.request(**request_kwargs) as response:
                 response_time = (time.time() - start_time) * 1000  # Convert to milliseconds
                 
                 # Read response content to get size
